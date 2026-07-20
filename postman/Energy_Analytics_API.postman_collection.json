@@ -1,0 +1,201 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Energy Usage Analytics Service API",
+		"description": "Postman collection for Energy Usage Analytics Service REST APIs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Sites",
+			"item": [
+				{
+					"name": "Create Site",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Solar Plant Alpha\",\n  \"utility\": \"Green Energy Co\",\n  \"address\": \"100 Renewable Way, Sector 5\",\n  \"site_code\": \"ALPHA-01\",\n  \"location\": \"California\",\n  \"capacity_kw\": 500.00\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/sites/",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sites", ""]
+						}
+					}
+				},
+				{
+					"name": "List Sites",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sites/?search=ALPHA&ordering=-capacity_kw",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sites", ""],
+							"query": [
+								{
+									"key": "search",
+									"value": "ALPHA"
+								},
+								{
+									"key": "ordering",
+									"value": "-capacity_kw"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Site Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sites/1/",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sites", "1", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Readings & Ingestion",
+			"item": [
+				{
+					"name": "Upload CSV Readings",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "sample_readings.csv"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/readings/upload/",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "readings", "upload", ""]
+						}
+					}
+				},
+				{
+					"name": "List Energy Readings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/readings/?site=1&ordering=-timestamp",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "readings", ""],
+							"query": [
+								{
+									"key": "site",
+									"value": "1"
+								},
+								{
+									"key": "ordering",
+									"value": "-timestamp"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Jobs",
+			"item": [
+				{
+					"name": "Get Upload Job Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/jobs/{{job_id}}/",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "jobs", "{{job_id}}", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Analytics",
+			"item": [
+				{
+					"name": "Get Daily Analytics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/analytics/daily/?site_id=1&start_date=2026-07-01&end_date=2026-07-02",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "analytics", "daily", ""],
+							"query": [
+								{
+									"key": "site_id",
+									"value": "1"
+								},
+								{
+									"key": "start_date",
+									"value": "2026-07-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2026-07-02"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Monthly Analytics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/analytics/monthly/?site_id=1&year=2026",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "analytics", "monthly", ""],
+							"query": [
+								{
+									"key": "site_id",
+									"value": "1"
+								},
+								{
+									"key": "year",
+									"value": "2026"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "job_id",
+			"value": "replace-with-your-job-uuid",
+			"type": "string"
+		}
+	]
+}
